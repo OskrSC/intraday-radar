@@ -1,0 +1,24 @@
+# Phase 13 settings. Provider credentials/endpoints are intentionally not configured.
+economic_calendar:
+  enabled: true
+  mode: synthetic_demo
+  horizon_hours: 24
+  minimum_impact: MEDIUM
+  provider: null
+news:
+  enabled: true
+  mode: normalized_manual_or_demo
+  provider: null
+  max_items: 500
+relevance_labels:
+  - USD
+  - EUR
+  - GBP
+  - JPY
+  - GOLD
+  - OIL
+  - EQUITIES_US
+  - BTC
+safety:
+  informational_only: true
+  order_execution: false

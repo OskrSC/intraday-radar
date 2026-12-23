@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Entornos y secretos
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Datos operativos
+data/*.sqlite
+data/*.sqlite3
+data/*.db
+data/feed_health.json
+data/*.log
+
+# Reportes generados
+reports/phase0/*.json
+reports/phase0/*.csv
+reports/phase0/*.log
+
+# Archivos temporales
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# Backups
+*.bak
+*.bak_*
+*.bak.*
+
+# Generated operational exports
+intraday_radar_alerts.csv

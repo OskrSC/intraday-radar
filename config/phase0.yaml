@@ -1,0 +1,76 @@
+mt5:
+  terminal_path: null
+  symbol_candidates:
+    EURUSD:
+    - EURUSD
+    - EURUSD.
+    - EURUSDm
+    USDJPY:
+    - USDJPY
+    - USDJPY.
+    - USDJPYm
+    GBPUSD:
+    - GBPUSD
+    - GBPUSD.
+    - GBPUSDm
+    USDCAD:
+    - USDCAD
+    - USDCAD.
+    - USDCADm
+    USDSEK:
+    - USDSEK
+    - USDSEK.
+    - USDSEKm
+    USDCHF:
+    - USDCHF
+    - USDCHF.
+    - USDCHFm
+    VIX:
+    - VIX
+    - USVIX
+    - VOLX
+    SP500:
+    - US500
+    - SPX500
+    - SP500
+    NASDAQ:
+    - USTEC
+    - NAS100
+    - US100
+    GOLD:
+    - XAUUSD
+    - GOLD
+    OIL:
+    - USOIL
+    - WTI
+    - UKOIL
+    - BRENT
+validation:
+  max_tick_age_seconds: 180
+  report_dir: reports/phase0
+btc_spot:
+  provider: kraken
+  endpoint: wss://ws.kraken.com/v2
+  symbol: BTC/USD
+  stale_threshold_seconds: 15
+  max_spread_usd: 5
+  data_only: true
+runtime:
+  queue_maxsize: 1000
+  queue_drop_oldest: true
+  database_path: data/alerts.sqlite3
+  mode: simulation
+  health_snapshot_path: data/feed_health.json
+alert_rules:
+- rule_id: btc_price_above_70000
+  instrument: BTC/USD
+  rule_type: PRICE_ABOVE
+  threshold: 70000
+  enabled: true
+  cooldown_seconds: 60
+- rule_id: btc_spread_above_3
+  instrument: BTC/USD
+  rule_type: SPREAD_ABOVE
+  threshold: 3
+  enabled: true
+  cooldown_seconds: 30
