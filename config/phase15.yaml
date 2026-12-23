@@ -1,0 +1,40 @@
+﻿phase: 15
+mode: read_only
+
+runtime:
+  duration_seconds: 120
+  max_timestamp_age_seconds: 15
+  future_timestamp_tolerance_seconds: 2
+  reconnect_attempts: 3
+  reconnect_delay_seconds: 2
+
+kraken:
+  enabled: true
+  websocket_url: wss://ws.kraken.com/v2
+  symbol: BTC/USD
+  channel: ticker
+
+mt5:
+  enabled: true
+  poll_interval_seconds: 1
+  symbols:
+    - EURUSD
+    - USDJPY
+    - GBPUSD
+    - USDCAD
+    - USDSEK
+    - USDCHF
+    - VIX
+    - SP500
+    - NASDAQ
+    - GOLD
+    - OIL
+
+safety:
+  trading_enabled: false
+  database_writes_enabled: false
+  account_operations_enabled: false
+
+reports:
+  directory: reports/phase15
+  format: json
